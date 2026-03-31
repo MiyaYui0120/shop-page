@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/uikit/3.7.2/css/uikit.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #b0e0e6;
+            padding: 20px;
+        }
+        .uk-navbar-container {
+            background-color: #333;
+            color: #fff;
+        }
+        .uk-navbar-container a {
+            color: #fff;
+        }
+        .product {
+            width: 100%;
+            margin: 10px 0;
+        }
+        .product img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .product-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .auction-button {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .auction-input {
+            width: 100px;
+            padding: 5px;
+            margin-top: 5px;
+        }
+        .max-bid {
+            margin-top: 10px;
+        }
+        .product-description {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 10px;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+        }
+        .product img:hover + .product-description {
+            display: block;
+        }
+        h1 {
+            font-family: 'Dela Gothic One', cursive;
+        }
+
+        @media (min-width: 768px) {
+            .product {
+                width: calc(50% - 20px);
+                float: left;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .product {
+                width: calc(25% - 20px);
+            }
+        }
+
+        .section-title {
+            margin-top: 50px;
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .contact-info {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            color: #000;
+            padding: 10px;
+            border: 1px solid #333;
+            top: 50px; /* Adjust as necessary */
+            left: 50px; /* Adjust as necessary */
+            z-index: 1000;
+        }
+
+        .contact-link:hover + .contact-info {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="uk-navbar-container" uk-navbar>
+    <div class="uk-navbar-left">
+        <ul class="uk-navbar-nav">
+            <li><a href="#my-store">ホーム</a></li>
+            <li>
+                <a href="#">商品一覧</a>
+                <div class="uk-navbar-dropdown">
+                    <ul class="uk-nav uk-navbar-dropdown-nav">
+                        <li><a href="#iqos-cases">アイコスケース</a></li>
+                        <li><a href="#vape-cases">べイプケース</a></li>
+                        <li><a href="#earphone-cases">イヤホンケース</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li>
+                <a href="#" class="contact-link">お問い合わせ</a>
+                <div class="contact-info">
+                    23B3098 宮島唯<br>
+                    23B3098@sit.shonan-it.ac.jp
+                </div>
+            </li>
+            <li><a href="file:///C:/Users/23B3098/Documents/web%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3/23b3098web/23b3098/reqest.html">リクエストページ</a></li>
+        </ul>
+    </div>
+</nav>
+
+<h1 id="my-store">My Store</h1>
+
+<section id="iqos-cases">
+    <h2 class="section-title">アイコスケース</h2>
+    <div class="uk-child-width-1-1@s uk-child-width-1-2@m uk-child-width-1-4@l uk-grid-small uk-grid-match uk-grid" uk-grid>
+        <div class="product">
+            <div class="uk-card uk-card-default uk-card-body">
+                <h3 class="product-name">アイコスケース①</h3>
+                <img src="image/IMG_5921.png" alt="商品1">
+                <div class="product-description">アイコス<br>かわいいよ</div>
+                <div>
+                    <label><input type="radio" name="iqos1" value="イルマ"> イルマ</label><br>
+                    <label><input type="radio" name="iqos1" value="イルマプライム"> イルマプライム</label><br>
+                    <label><input type="radio" name="iqos1" value="イルマワン"> イルマワン</label>
+                </div>
+                <button class="auction-button">オークション</button>
+                <input type="number" class="auction-input" placeholder="入札金額">
+                <div class="max-bid">最高入札額: <span id="maxBid1">0</span></div>
+            </div>
+        </div>
+
+        <div class="product">
+            <div class="uk-card uk-card-default uk-card-body">
+                <h3 class="product-name">アイコスケース②</h3>
+                <img src="image/IMG_6538.jpg" alt="商品3">
+                <div class="product-description">アイコスケース<br>作る向き間違えちゃったのでお安くします</div>
+                <div>
+                    <label><input type="radio" name="iqos2" value="イルマ"> イルマ</label><br>
+                    <label><input type="radio" name="iqos2" value="イルマプライム"> イルマプライム</label><br>
+                    <label><input type="radio" name="iqos2" value="イルマワン"> イルマワン</label>
+                </div>
+                <button class="auction-button">オークション</button>
+                <input type="number" class="auction-input" placeholder="入札金額">
+                <div class="max-bid">最高入札額: <span id="maxBid3">0</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="vape-cases">
+    <h2 class="section-title">べイプケース</h2>
+    <div class="uk-child-width-1-1@s uk-child-width-1-2@m uk-child-width-1-4@l uk-grid-small uk-grid-match uk-grid" uk-grid>
+        <div class="product">
+            <div class="uk-card uk-card-default uk-card-body">
+                <h3 class="product-name">べイプケース</h3>
+                <img src="image/IMG_6539.jpg" alt="商品4">
+                <div class="product-description">入れたまま充電もできる<br>かわいくてべんり</div>
+                <div>
+                    <label><input type="radio" name="vape1" value="model1"> model1</label><br>
+                    <label><input type="radio" name="vape1" value="model2"> model2</label><br>
+                    <label><input type="radio" name="vape1" value="model3"> model3</label>
+                </div>
+                <button class="auction-button">オークション</button>
+                <input type="number" class="auction-input" placeholder="入札金額">
+                <div class="max-bid">最高入札額: <span id="maxBid4">0</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="earphone-cases">
+    <h2 class="section-title">イヤホンケース</h2>
+    <div class="uk-child-width-1-1@s uk-child-width-1-2@m uk-child-width-1-4@l uk-grid-small uk-grid-match uk-grid" uk-grid>
+        <div class="product">
+            <div class="uk-card uk-card-default uk-card-body">
+                <h3 class="product-name">イヤホンケース</h3>
+                <img src="image/IMG_6435.png" alt="商品2">
+                <div class="product-description">アップルウォッチのけーす<br>かわいいね</div>
+                <div>
+                    <label><input type="radio" name="earphone1" value="第2世代"> 第2世代</label><br>
+                    <label><input type="radio" name="earphone1" value="第3世代"> 第3世代</label><br>
+                    <label><input type="radio" name="earphone1" value="Pro"> Pro</label>
+                </div>
+                <button class="auction-button">オークション</button>
+                <input type="number" class="auction-input" placeholder="入札金額">
+                <div class="max-bid">最高入札額: <span id="maxBid2">0</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<a href="file:///C:/Users/23B3098/Documents/web%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3/23b3098web/23b3098/reqest.html" class="uk-button uk-button-default">リクエストはこちら</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/uikit/3.7.2/js/uikit.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/uikit/3.7.2/js/uikit-icons.min.js"></script>
+
+</body>
+</html>

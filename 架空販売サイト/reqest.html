@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>リクエストページ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/uikit/3.7.2/css/uikit.min.css" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+        .request-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .post {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        .post p {
+            margin-top: 5px;
+        }
+        .like-button {
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .like-count {
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="request-container uk-card uk-card-default uk-card-body">
+    <h2>リクエストページ</h2>
+    <textarea id="requestInput" class="uk-textarea" placeholder="リクエストを入力してください"></textarea>
+    <button class="uk-button uk-button-primary" onclick="postRequest()">送信する</button>
+
+    <div id="postList" class="uk-margin-top">
+        <!-- 投稿がここに挿入されます -->
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/uikit/3.7.2/js/uikit.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/uikit/3.7.2/js/uikit-icons.min.js"></script>
+<script>
+    var requestId = 0;
+
+    function postRequest() {
+        var input = document.getElementById('requestInput');
+        var text = input.value.trim();
+        if (text !== '') {
+            var postDiv = document.createElement('div');
+            postDiv.classList.add('post', 'uk-card', 'uk-card-default', 'uk-card-body');
+            var postContent = '<button class="like-button" onclick="likePost(' + requestId + ')">いいね</button><span class="like-count">0</span><p>' + text + '</p>';
+            postDiv.innerHTML = postContent;
+
+            var postList = document.getElementById('postList');
+            postList.insertBefore(postDiv, postList.firstChild);
+
+            input.value = '';
+            requestId++;
+        }
+    }
+
+    function likePost(id) {
+        var likeSpan = document.querySelectorAll('.like-count')[id];
+        var currentLikes = parseInt(likeSpan.textContent);
+        likeSpan.textContent = currentLikes + 1;
+    }
+</script>
+
+</body>
+</html>
